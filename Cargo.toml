@@ -1,0 +1,22 @@
+[package]
+name = "victorias-secret"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+trash = "5"
+eframe = "0.32"
+rfd = "0.15"
+serde_json = { version = "1", features = ["preserve_order"] }
+dirs = "6"
+rusqlite = { version = "0.37", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+strip = true
+lto = true
+
+# Debug builds of egui are very slow without this.
+[profile.dev.package."*"]
+opt-level = 3
